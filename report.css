@@ -1,0 +1,86 @@
+:root {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #0b1120;
+  color: #edf4ff;
+  font:
+    15px/1.55 system-ui,
+    sans-serif;
+}
+main {
+  width: min(1160px, 94%);
+  margin: 32px auto 80px;
+}
+header {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  font-weight: 750;
+  color: #57decb;
+}
+h1 {
+  font-size: 36px;
+  margin: 10px 0 0;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 22px;
+  margin: 26px 0 4px;
+}
+p,
+small {
+  color: #acbdd5;
+  margin: 3px 0 18px;
+}
+section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+article,
+details {
+  border-radius: 10px;
+  background: #131f32;
+  border: 1px solid #2b3c54;
+  padding: 15px 20px;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+strong {
+  display: block;
+  font-size: 29px;
+  color: #80baff;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.scroll {
+  overflow: auto;
+  max-height: 60vh;
+  margin-top: 14px;
+}
+table {
+  border-spacing: 0;
+  width: 100%;
+  font-size: 13px;
+  text-align: left;
+}
+td,
+th {
+  padding: 9px 13px;
+  border-bottom: 1px solid #273750;
+  white-space: pre;
+}
+th {
+  position: sticky;
+  top: 0;
+  background: #192941;
+}
+td {
+  font-family: monospace;
+}

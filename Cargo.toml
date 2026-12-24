@@ -1,0 +1,16 @@
+[package]
+name = "uni"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Local Linux network observability and diagnostics"
+publish = false
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+tabled = { version = "0.20", default-features = false, features = ["std"] }
+axum = { version = "0.7", default-features = false, features = ["http1","tokio","json"] }
+tokio = { version = "1", features = ["rt","net","sync","time","io-util"] }
+subtle = "2.6"

@@ -1,0 +1,38 @@
+name: Portable Linux release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare Linux targets
+        run: |
+          rustup target add x86_64-unknown-linux-musl aarch64-unknown-linux-musl armv7-unknown-linux-musleabihf i686-unknown-linux-musl
+          sudo apt-get update
+          sudo apt-get install -y qemu-user
+      - name: Build and test
+        run: |
+          cargo test --locked
+          cargo build --locked
+          python3 -m unittest -v
+          node --check app.js
+          node --test tests/firewall-parser.cjs
+          ./packaging/build-linux.sh
+          python3 tests/install.py -v
+          (cd dist && sha256sum -c SHA256SUMS)
+          for pair in aarch64:aarch64 arm:armv7 i386:i686; do
+            "qemu-${pair%:*}" "dist/linux-${pair#*:}/uni" --version
+          done
+          cd dist
+          sha256sum uni-install.sh > uni-install.sh.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portable
+          path: |
+            dist/uni-install.sh
+            dist/uni-install.sh.sha256

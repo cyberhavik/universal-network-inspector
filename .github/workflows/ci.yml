@@ -1,0 +1,15 @@
+name: Linux checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --locked
+      - run: cargo build --locked
+      - run: python3 -m unittest -v
+      - run: node --check app.js
+      - run: node --test tests/firewall-parser.cjs
+      - run: target/debug/uni report --format json | python3 -m json.tool > /dev/null

@@ -1,0 +1,1 @@
+# Dashboard uses the Python standard library. Build the Rust core with cargo build --locked.

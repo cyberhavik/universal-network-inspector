@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Universal Network Inspector</title>
+  <link rel="stylesheet" href="/style.css" />
+  <body>
+    <aside>
+      <div class="brand">
+        <svg
+          viewBox="0 0 40 40"
+          width="39"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M20 2 36 11V29L20 38 4 29V11Z M20 12v9l-8 5m8-5 8 5" />
+          <g fill="currentColor">
+            <circle cx="20" cy="12" r="3" />
+            <circle cx="12" cy="26" r="3" />
+            <circle cx="28" cy="26" r="3" />
+          </g>
+        </svg>
+        <div>Universal<span>Network Inspector</span></div>
+      </div>
+      <nav></nav>
+      <div class="foot">
+        <span id="hostname">Linux host</span
+        ><small><span id="access">Read-only session</span></small>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <span id="serverName">Workspace</span>　 /　 <b id="crumb"></b>
+        </div>
+        <div class="controls">
+          <span id="health">Connecting</span><button id="pause">Pause</button
+          ><button id="refresh" aria-label="Refresh now">↻</button
+          ><button id="stop" hidden>Stop UNI</button>
+        </div>
+      </header>
+      <section>
+        <h1 id="title"></h1>
+        <p id="subtitle"></p>
+        <div id="error" role="alert" hidden></div>
+        <div id="overview">
+          <div id="cards"></div>
+          <div class="charts">
+            <article>
+              <div class="bar">
+                <h2>Network traffic</h2>
+                <small>Last 60 seconds</small>
+              </div>
+              <div id="legend"></div>
+              <canvas
+                id="plot"
+                height="148"
+                aria-label="Received and sent bytes per second"
+              ></canvas>
+            </article>
+            <article>
+              <h2>Socket states</h2>
+              <div class="distribution">
+                <canvas id="ring" width="150" height="150"></canvas>
+                <div id="states"></div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div id="edges" hidden></div>
+        <div id="fwSummary" hidden></div>
+        <div id="coverage" hidden></div>
+        <p id="fwSource" role="status" hidden></p>
+        <article class="sheet">
+          <div class="bar toolbar">
+            <h2 id="heading"></h2>
+            <div class="controls">
+              <input
+                id="search"
+                type="search"
+                placeholder="Search records…"
+                aria-label="Search records"
+              /><select
+                hidden
+                id="backend"
+                aria-label="Firewall backend"
+              ></select
+              ><select id="fwMode" hidden aria-label="Firewall display">
+                <option value="entries">Policy entries</option>
+                <option value="raw">Raw output</option></select
+              ><select hidden id="ownerFilter" aria-label="Owner attribution">
+                <option value="">All owners</option>
+                <option>Live</option>
+                <option>Prior match</option>
+                <option>Closed</option>
+                <option>Unresolved</option>
+                <option>Containers</option>
+                <option>Systemd units</option></select
+              ><select id="filter" aria-label="Filter records"></select
+              ><button id="export">Export JSON</button>
+            </div>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="bar bottom">
+            <small id="count"></small>
+            <div class="controls">
+              <button id="prev">Previous</button><button id="next">Next</button>
+            </div>
+          </div>
+        </article>
+        <p id="note"></p>
+      </section>
+    </main>
+    <dialog>
+      <div class="bar">
+        <h2>Record details</h2>
+        <button id="close">Close</button>
+      </div>
+      <dl></dl>
+    </dialog>
+    <script src="/firewall.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

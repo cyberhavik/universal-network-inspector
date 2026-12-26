@@ -2,7 +2,6 @@
   <kbd><strong>🏠 Home</strong></kbd> &nbsp;·&nbsp; <a href="docs/how-it-works.md">🧭 How it works</a> &nbsp;·&nbsp; <a href="docs/installation.md">🐧 Install</a> &nbsp;·&nbsp; <a href="docs/commands.md">⌨️ Commands</a> &nbsp;·&nbsp; <a href="docs/investigations.md">🔎 Investigate</a><br>
   <a href="docs/servers.md">🖥️ Servers</a> &nbsp;·&nbsp; <a href="docs/privacy.md">🔐 Privacy</a> &nbsp;·&nbsp; <a href="docs/maintenance.md">🛠️ Maintenance</a> &nbsp;·&nbsp; <a href="CONTRIBUTING.md">🤝 Contribute</a>
 </p>
-
 <p align="center">
   <img src="docs/banner.svg" width="100%" alt="Universal Network Inspector for Linux">
 </p>

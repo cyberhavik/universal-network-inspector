@@ -16,7 +16,7 @@ Verify the new release and rerun the [installer](installation.md) in the same mo
 | Command not found | Open a new shell or run `~/.local/bin/uni cli` directly. |
 | Dashboard already running | Use `uni open` for another tab or `uni status` for the access level. |
 | Administrator prompt fails | Cancel it and use `uni start --limited`. Check that your account is authorized before retrying. |
-| Listener port busy | Use `uni serve --port 0` to select a free port. |
+| Listener port busy | Run `uni serve` for automatic selection. For a conflict on the SSH client, see [Servers](servers.md#sharing-a-host-with-other-services). |
 | Firewall source unavailable | Select the source for its error. Compare missing tools with permission failures. |
 | No container sockets | Check process visibility, cgroups and the current workload before concluding there are no containers. |
 

@@ -5,7 +5,7 @@
 
 # 🐧 Install UNI on Linux
 
-The v1.0.0 installer contains all four Linux builds. It chooses one locally and checks its checksum and version before replacing an existing UNI executable. Installation starts no background service.
+The v1.0.1 installer contains all four Linux builds. It chooses one locally and checks its checksum and version before replacing an existing UNI executable. Installation starts no background service.
 
 | Machine architecture from `uname -m` | Binary |
 | --- | --- |
@@ -18,11 +18,11 @@ The x86-64 build was tested on Fedora. The other three were exercised with QEMU 
 
 ## 📥 Download and verify
 
-Download the [installer](https://github.com/cyberhavik/universal-network-inspector/releases/download/v1.0.0/uni-install.sh) and [SHA-256 file](https://github.com/cyberhavik/universal-network-inspector/releases/download/v1.0.0/uni-install.sh.sha256) together, or run these commands in a trusted directory.
+Download the [installer](https://github.com/cyberhavik/universal-network-inspector/releases/download/v1.0.1/uni-install.sh) and [SHA-256 file](https://github.com/cyberhavik/universal-network-inspector/releases/download/v1.0.1/uni-install.sh.sha256) together, or run these commands in a trusted directory.
 
 ```sh
-curl -fLO https://github.com/cyberhavik/universal-network-inspector/releases/download/v1.0.0/uni-install.sh
-curl -fLO https://github.com/cyberhavik/universal-network-inspector/releases/download/v1.0.0/uni-install.sh.sha256
+curl -fLO https://github.com/cyberhavik/universal-network-inspector/releases/download/v1.0.1/uni-install.sh
+curl -fLO https://github.com/cyberhavik/universal-network-inspector/releases/download/v1.0.1/uni-install.sh.sha256
 sha256sum -c uni-install.sh.sha256
 ```
 

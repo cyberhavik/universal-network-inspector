@@ -10,15 +10,15 @@
   <strong>Find the process behind a connection, trace it to a service, and inspect the rules that apply to its traffic.</strong>
 </p>
 <p align="center">
-  <a href="https://github.com/cyberhavik/universal-network-inspector/releases/tag/v1.0.0"><strong>📦 v1.0.0</strong></a> &nbsp; · &nbsp; 🦀 Rust &nbsp; · &nbsp; 🐧 Linux &nbsp; · &nbsp; <a href="LICENSE">MIT license</a>
+  <a href="https://github.com/cyberhavik/universal-network-inspector/releases/tag/v1.0.1"><strong>📦 v1.0.1</strong></a> &nbsp; · &nbsp; 🦀 Rust &nbsp; · &nbsp; 🐧 Linux &nbsp; · &nbsp; <a href="LICENSE">MIT license</a>
 </p>
 
 ## 🚀 Install
 
-Run this command as your regular Linux user. It downloads the [portable installer](https://github.com/cyberhavik/universal-network-inspector/releases/download/v1.0.0/uni-install.sh) for **x86-64, ARM64, ARMv7 hard-float and i686**. No compiler or Python environment is required.
+Run this command as your regular Linux user. It downloads the [portable installer](https://github.com/cyberhavik/universal-network-inspector/releases/download/v1.0.1/uni-install.sh) for **x86-64, ARM64, ARMv7 hard-float and i686**. No compiler or Python environment is required.
 
 ```sh
-curl -fsSL https://github.com/cyberhavik/universal-network-inspector/releases/download/v1.0.0/uni-install.sh | sh -s -- --add-path
+curl -fsSL https://github.com/cyberhavik/universal-network-inspector/releases/download/v1.0.1/uni-install.sh | sh -s -- --add-path
 ```
 
 Open a new terminal and run `uni cli` for a summary or `uni start --limited` for the dashboard.
@@ -33,7 +33,7 @@ Open a new terminal and run `uni cli` for a summary or `uni start --limited` for
 | Which services listen beyond localhost? | `uni ports --external` | Wildcard binds and specific interface addresses |
 | Why might a Docker bridge have no egress? | `uni diagnose --target docker` | Bridge membership, forwarding and NAT evidence |
 | What does my firewall actually contain? | `uni firewall` | Kernel rules alongside live and saved firewalld settings |
-| Can I inspect a server over SSH? | `uni serve --port 0` | A private URL and a matching SSH tunnel command |
+| Can I inspect a server over SSH? | `uni serve` | A private URL and a matching SSH tunnel command |
 
 ## 🖥️ Dashboard
 
@@ -67,4 +67,4 @@ UNI collects snapshots on your machine. It has no account requirement or telemet
 | 🔐 [Privacy and privileges](docs/privacy.md) | Understand what runs as root and when data can leave the host. |
 | 🛠️ [Maintenance](docs/maintenance.md) | Update, troubleshoot, test or uninstall UNI. |
 
-[🤝 Contribute](CONTRIBUTING.md) · [🛡️ Report a security issue](SECURITY.md) · [📦 Release notes](https://github.com/cyberhavik/universal-network-inspector/releases/tag/v1.0.0) · [⚖️ MIT](LICENSE)
+[🤝 Contribute](CONTRIBUTING.md) · [🛡️ Report a security issue](SECURITY.md) · [📦 Release notes](https://github.com/cyberhavik/universal-network-inspector/releases/tag/v1.0.1) · [⚖️ MIT](LICENSE)

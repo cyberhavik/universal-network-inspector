@@ -53,9 +53,12 @@ enum Action {
     /// Print a private live dashboard URL and an SSH forwarding command.
     #[command(alias = "server", alias = "web")]
     Serve {
-        /// Set 0 to select an available TCP port.
-        #[arg(long, default_value_t = 8765)]
+        /// Preferred loopback port. Linux chooses a free port by default or if busy.
+        #[arg(long, default_value_t = 0)]
         port: u16,
+        /// Fail if the requested port is busy instead of switching ports.
+        #[arg(long, requires = "port")]
+        strict_port: bool,
         /// SSH login or alias for the printed example. No SSH connection is made.
         #[arg(long, default_value = "user@server")]
         ssh_target: String,
@@ -446,7 +449,16 @@ fn main() -> Result<()> {
         bail!("Use uni report --format html for an offline dashboard")
     }
     match command {
-        Action::Serve { port, ssh_target } => server::serve(port, &ssh_target, false, false)?,
+        Action::Serve {
+            port,
+            strict_port,
+            ssh_target,
+        } => {
+            if strict_port && port == 0 {
+                bail!("--strict-port requires a nonzero --port")
+            }
+            server::serve(port, strict_port, &ssh_target, false, false)?
+        }
         Action::Terminal { live, interval } => terminal(cli.format, live, interval)?,
         Action::Start {
             limited,
@@ -457,7 +469,7 @@ fn main() -> Result<()> {
         Action::Url => desktop::manage("url")?,
         Action::Open => desktop::open()?,
         Action::Collector => desktop::helper()?,
-        Action::Background { elevated } => server::serve(0, "user@server", true, elevated)?,
+        Action::Background { elevated } => server::serve(0, false, "user@server", true, elevated)?,
         Action::Tui => tui()?,
         Action::Report => report(cli.format),
         ref action => {

@@ -1,5 +1,6 @@
 """Local, read-only Linux network dashboard."""
 import argparse
+import errno
 import json
 import os
 from pathlib import Path
@@ -103,13 +104,23 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--port", type=int, default=0)
+    parser.add_argument("--strict-port", action="store_true")
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
     if os.geteuid() == 0:
         sys.exit("Run as a regular user, without sudo.")
     binary()
-    with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
+    if args.strict_port and not args.port:
+        parser.error("--strict-port requires a nonzero --port")
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
+    except OSError as exc:
+        if args.strict_port or not args.port or exc.errno != errno.EADDRINUSE:
+            raise
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        print(f"127.0.0.1:{args.port} is busy. Using 127.0.0.1:{server.server_port} instead.", file=sys.stderr)
+    with server:
         server.authority = f"127.0.0.1:{server.server_port}"
         url = f"http://{server.authority}/#{KEY}"
         print("Private session link (do not share):", url, flush=True)

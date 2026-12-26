@@ -163,7 +163,13 @@ async fn handle(State(session): State<Arc<Session>>, req: Request) -> Response {
     response
 }
 
-pub fn serve(port: u16, ssh_target: &str, background: bool, elevated: bool) -> Result<()> {
+pub fn serve(
+    port: u16,
+    strict_port: bool,
+    ssh_target: &str,
+    background: bool,
+    elevated: bool,
+) -> Result<()> {
     ensure!(
         !ssh_target.is_empty()
             && !ssh_target.starts_with('-')
@@ -190,11 +196,17 @@ pub fn serve(port: u16, ssh_target: &str, background: bool, elevated: bool) -> R
         .enable_all()
         .build()?;
     runtime.block_on(async {
-        let listener = TcpListener::bind(("127.0.0.1", port))
-            .await
-            .with_context(|| {
-                format!("Cannot listen on 127.0.0.1:{port}. Try uni serve --port 0")
-            })?;
+        // Bind directly so another process cannot take the port between check and use.
+        let listener = match TcpListener::bind(("127.0.0.1", port)).await {
+            Err(err) if port != 0 && !strict_port && err.kind() == std::io::ErrorKind::AddrInUse => {
+                let free = TcpListener::bind(("127.0.0.1", 0))
+                    .await
+                    .context("Cannot allocate a free loopback port")?;
+                eprintln!("127.0.0.1:{port} is busy. Using {} instead.", free.local_addr()?);
+                free
+            }
+            result => result.with_context(|| format!("Cannot listen on 127.0.0.1:{port}"))?,
+        };
         let port = listener.local_addr()?.port();
         let mut random = [0u8; 32];
         fs::File::open("/dev/urandom")?.read_exact(&mut random)?;

@@ -37,8 +37,35 @@ class ServerTests(unittest.TestCase):
         self.assertIn("OFFLINE SNAPSHOT", doc)
 
     @unittest.skipIf(os.geteuid() == 0, "Dashboard refuses root")
+    def test_busy_port(self):
+        with socket.socket() as existing:
+            existing.bind(("127.0.0.1", 0))
+            existing.listen()
+            port = existing.getsockname()[1]
+            cmd = [self.exe, "serve", "--port", str(port)]
+            strict = subprocess.run([*cmd, "--strict-port"], env=self.env, text=True,
+                                    capture_output=True, timeout=5)
+            self.assertNotEqual(strict.returncode, 0)
+            self.assertIn(f"Cannot listen on 127.0.0.1:{port}", strict.stderr)
+            with subprocess.Popen(cmd, env=self.env, text=True, stdout=subprocess.PIPE,
+                                  stderr=subprocess.PIPE) as proc:
+                try:
+                    url = urlsplit(proc.stdout.readline().strip().split()[-1])
+                    self.assertEqual(url.hostname, "127.0.0.1")
+                    self.assertNotEqual(port, url.port)
+                    self.assertIn(url.netloc, proc.stderr.readline())
+                    output = "".join(proc.stdout.readline() for _ in range(3))
+                    self.assertIn(f"-L {url.netloc}:{url.netloc}", output)
+                    status = subprocess.check_output([self.exe, "status"], env=self.env, text=True)
+                    self.assertIn(url.netloc, status)
+                    with socket.create_connection(existing.getsockname(), timeout=2):
+                        existing.accept()[0].close()
+                finally:
+                    proc.terminate()
+
+    @unittest.skipIf(os.geteuid() == 0, "Dashboard refuses root")
     def test_serve(self):
-        with subprocess.Popen([self.exe, "serve", "--port", "0", "--ssh-target", "ops@test"],
+        with subprocess.Popen([self.exe, "serve", "--ssh-target", "ops@test"],
                               cwd=self.exe.parent, env=self.env, text=True, stdout=subprocess.PIPE) as proc:
             try:
                 url = urlsplit(proc.stdout.readline().strip().split()[-1])
